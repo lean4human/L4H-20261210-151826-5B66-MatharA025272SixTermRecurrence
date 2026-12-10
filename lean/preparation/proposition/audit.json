@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is the source offset. Index four is the last initial index before the convolution starts.",
+      "clause": "initial-data",
+      "conclusion": "The positive initial data are exactly one, one, one, and two, in that order.",
+      "definitions": "The frozen sequence takes values in the integers and assigns the four source values exactly at one, two, three, and four.",
+      "dependencies": "The initial branches use the natural index type and integer literals. No recurrence theorem is used in the definition.",
+      "hypotheses": "These are unconditional defining values. The extension at zero is an extra convention outside the positive-index source.",
+      "nonvacuity": "These four branches specify actual integer values and do not require an input sequence to exist by assumption.",
+      "quantifiers": "The four initial equations concern the single sequence at the indicated indices one through four.",
+      "scope_and_credit": "OEIS revision 21 percent N and percent O give the initial data and offset for Clark Kimberling’s sequence entry. Mathar’s conjecture uses this same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At five the sum has four summands with factor indices in one through four. No summand accesses the added zero value.",
+      "clause": "convolution",
+      "conclusion": "This finite sum is the source defining convolution in the integers, with every summand in the original range included.",
+      "definitions": "For N equal to k plus five, Fin (k plus four) has N minus one elements. The factor indices are i.val plus one and N minus that value.",
+      "dependencies": "Mathlib supplies the finite sum and finite type. The Lean definition states termination by the index and proves the smaller-argument obligations.",
+      "hypotheses": "Both factor indices are positive and strictly less than N, since one is at most i.val plus one and i.val plus one is at most N minus one.",
+      "nonvacuity": "Induction on the index gives a unique sequence on the positive indices. The recursive branch always sums earlier, defined terms.",
+      "quantifiers": "The branch k plus five ranges over exactly the indices at least five. Its summation index is shifted from zero-based Fin to one-based source indices.",
+      "scope_and_credit": "The convolution is the defining formula of OEIS A025272, revision 21 percent N and archive Problem lines 15–17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard first holds at six, where n minus five is one. At five the formula would refer to the added index zero outside the source domain.",
+      "clause": "index-domain",
+      "conclusion": "The equality is required for all admissible indices. Its integer equation allows negative coefficients at those indices.",
+      "definitions": "The lags use natural subtraction. The coercions in the coefficient expressions keep all coefficient arithmetic in the integer ring.",
+      "dependencies": "This bound follows from the sequence offset and the largest lag in the source. It uses no generating-function identity or prior theorem.",
+      "hypotheses": "The guard is exactly the range in which the least index n minus five is positive. The historical conjecture line leaves the onset implicit.",
+      "nonvacuity": "The guard holds at six and at every larger natural number. It is independent of the sequence and the equation being proved.",
+      "quantifiers": "The theorem quantifies over every natural n with 6 ≤ n. Every integer n in the bilingual guarded statement has exactly one such natural index.",
+      "scope_and_credit": "The range is justified in archive Problem lines 23–24 and is made explicit in the frozen registration of Mathar’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even the lowest factor index of the convolution at five and the largest lag of the identity at six equal one.",
+      "clause": "zero-extension",
+      "conclusion": "Adding an unused zero-index value allows a total Lean function and leaves all source terms of both recurrences intact.",
+      "definitions": "The first branch sets a025272 at zero to zero. The OEIS offset remains one for the interpreted source sequence.",
+      "dependencies": "The convention is independent of the identity under review. The fixed upstream sequence uses the same zero branch.",
+      "hypotheses": "Every accessed index in the defining convolution and every lag in the guarded recurrence is positive.",
+      "nonvacuity": "The zero value is explicit and compatible with all source indices because each recursive call uses a positive argument.",
+      "quantifiers": "The extension fixes the integer value at the single auxiliary natural index zero. The conjecture ranges over n at least six.",
+      "scope_and_credit": "The extension is stated in the archive Route at line 44 and the frozen README. The original OEIS sequence has offset one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At six the smallest lag is one. At seven the final coefficient vanishes by its stated formula, with no exclusion from the quantifier.",
+      "clause": "six-term-identity",
+      "conclusion": "The coefficients in lag order are n, n+1, 10 times negative two n plus five, 2 times two n minus nine, 2 times twelve n minus sixty-seven, and 20 times n minus seven. Their weighted sum equals zero.",
+      "definitions": "The factors are the frozen a025272 at n, n minus one, n minus two, n minus three, n minus four, and n minus five.",
+      "dependencies": "The frozen target uses its local convolution sequence. The separate proof identifies the matching frozen and fixed upstream sequences and invokes mathar_recurrence in the positive proof direction.",
+      "hypotheses": "The only target guard is 6 ≤ n. The sequence is already fixed by its integer initial data and defining convolution.",
+      "nonvacuity": "The specific sequence and the nonempty index range give a substantive equality. The statement does not assume any linear recurrence.",
+      "quantifiers": "The target requires one equality for each natural n at least six. There is no additional quantified sequence or parameter.",
+      "scope_and_credit": "Archive Problem line 21 quotes Mathar’s 2014 conjecture in full. Kotešovec’s shorter formula is background and Trureturing’s fixed theorem supplies the full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88f536b4cc055065f2d78dd43aa11fd05b6e48336a40ed55baaa77967ee7e79b",
+  "repository": "lean4human/L4H-20261210-151826-5B66-MatharA025272SixTermRecurrence",
+  "reviewer_operation": "site-review-jghyBTSkIuhGCX0vbYpndBvrf2FcLlSMehh2A5CPwJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A025272 revision 21 verifies the offset, initial values, and convolution in the supplied full entry. Archive Problem lines 18–25 preserve Mathar’s complete revision 19 conjecture, including every coefficient and lag. The frozen README exposes the implicit positive-index guard and the auxiliary zero extension. The frozen target gives that entire conjecture. The other supplied formulas concern a generating function and a shorter recurrence, and the archive identifies no additional independent source question.",
+  "source_digest": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d",
+  "target_id": "proposition"
+}
