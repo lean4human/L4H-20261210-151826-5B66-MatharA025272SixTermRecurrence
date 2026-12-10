@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence OEIS A025272, indexed starting at $1$, with\n$$a(1)=a(2)=a(3)=1,\\qquad a(4)=2,$$",
+      "id": "initial-data",
+      "lean_fragment": "def a025272 : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | 3 => 1\n  | 4 => 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for every integer $n\\ge 5$,\n$$a(n)=\\sum_{i=1}^{n-1}a(i)a(n-i).$$",
+      "id": "convolution",
+      "lean_fragment": "  | n + 5 =>\n    ∑ i : Fin (n + 4), a025272 (i.val + 1) * a025272 (n + 5 - (i.val + 1))\ntermination_by n => n\ndecreasing_by\n  all_goals\n    have := i.isLt\n    omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence defining the sequence holds for $n\\ge5$. The initial values and the convolution uniquely determine every positive-index term. The source formula gives no explicit starting index. We use $n\\ge6$, the full range where all six indices are positive. Arithmetic in the six-term identity is in $\\mathbb{Z}$. The Lean sequence is extended by $a(0)=0$.",
+      "id": "index-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    (n : ℤ) * a025272 n + ((n : ℤ) + 1) * a025272 (n - 1) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean sequence is extended by $a(0)=0$.",
+      "id": "zero-extension",
+      "lean_fragment": "def a025272 : ℕ → ℤ\n  | 0 => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured the following six-term recurrence. Prove that for every integer $n\\ge 6$,\n$$\\begin{aligned}\n&na(n)+(n+1)a(n-1)+10(-2n+5)a(n-2)\\\\\n&\\quad+2(2n-9)a(n-3)+2(12n-67)a(n-4)\\\\\n&\\quad+20(n-7)a(n-5)=0.\n\\end{aligned}$$",
+      "id": "six-term-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    (n : ℤ) * a025272 n + ((n : ℤ) + 1) * a025272 (n - 1) +\n      10 * (-2 * (n : ℤ) + 5) * a025272 (n - 2) +\n      2 * (2 * (n : ℤ) - 9) * a025272 (n - 3) +\n      2 * (12 * (n : ℤ) - 67) * a025272 (n - 4) +\n      20 * ((n : ℤ) - 7) * a025272 (n - 5) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e4720fa53bb7997afece2efb945e55ff9a76949e",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the original initial terms and convolution and asks for the entire six-term identity at every index at least six. The source omits an onset, so this guard follows from its offset of one.",
+      "credit": "R. J. Mathar proposed the formula on 21 November 2014 in OEIS revision 19 as archived. Clark Kimberling supplied the sequence entry and Václav Kotešovec supplied the shorter recurrence and generating function. Trureturing supplies a fixed formal proof of the full target.",
+      "motivation": "Mathar’s six-term linear identity describes every admissible index of the integer sequence defined by the nonlinear OEIS A025272 convolution.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A025272, indexed starting at $1$, with\n$$a(1)=a(2)=a(3)=1,\\qquad a(4)=2,$$\nand, for every integer $n\\ge 5$,\n$$a(n)=\\sum_{i=1}^{n-1}a(i)a(n-i).$$\nMathar conjectured the following six-term recurrence. Prove that for every integer $n\\ge 6$,\n$$\\begin{aligned}\n&na(n)+(n+1)a(n-1)+10(-2n+5)a(n-2)\\\\\n&\\quad+2(2n-9)a(n-3)+2(12n-67)a(n-4)\\\\\n&\\quad+20(n-7)a(n-5)=0.\n\\end{aligned}$$",
+      "title": "Mathar's six-term recurrence conjecture for OEIS A025272"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原始初值和卷积，要求六项等式对每个至少为六的下标成立。原公式没有写起点，起点由数列从一编号以及最大滞后五确定。",
+      "credit": "档案保存了 R. J. Mathar 于 2014 年 11 月 21 日在 OEIS 第 19 版提出的猜想。Clark Kimberling 提供数列条目，Václav Kotešovec 提供生成函数与四项递推，Trureturing 提供完整目标的固定形式化证明。",
+      "motivation": "Mathar 的六项线性恒等式刻画了由非线性卷积定义的 OEIS A025272 整数数列在所有合法下标处的关系。",
+      "statement": "设 $a(n)$ 为从 $1$ 开始编号的整数数列 OEIS A025272，其初值为\n$$a(1)=a(2)=a(3)=1,\\qquad a(4)=2,$$\n且对每个整数 $n\\ge 5$，满足\n$$a(n)=\\sum_{i=1}^{n-1}a(i)a(n-i).$$\nMathar 猜想该数列满足以下六项递推关系。证明对每个整数 $n\\ge 6$，都有\n$$\\begin{aligned}\n&na(n)+(n+1)a(n-1)+10(-2n+5)a(n-2)\\\\\n&\\quad+2(2n-9)a(n-3)+2(12n-67)a(n-4)\\\\\n&\\quad+20(n-7)a(n-5)=0.\n\\end{aligned}$$",
+      "title": "OEIS A025272 的 Mathar 六项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151826-5B66-MatharA025272SixTermRecurrence",
+  "review_scope": {
+    "boundary_cases": "The initial clauses cover one through four, the first convolution occurs at five, and the first target index is six, where the largest lag reaches one.",
+    "correspondence": {
+      "conclusion": "The target sets the sum of the six archived terms equal to integer zero with exactly the original signs, coefficients, order of lags, and direction.",
+      "correspondence": "For a convolution branch at N = k + 5, mapping each Fin (k + 4) index i to i.val + 1 enumerates exactly the range from one through N minus one.",
+      "definitions": "Target.lean fixes one integer sequence with the four OEIS positive initial values, the defining finite convolution, and a zero extension at index zero.",
+      "hypotheses": "The quantified index is a natural n at least six, equivalent to any integer n at least six. The defining convolution starts at five.",
+      "reviewer": "site-review-jghyBTSkIuhGCX0vbYpndBvrf2FcLlSMehh2A5CPwJA",
+      "scope": "The source contributes one historical conjecture. Kotešovec’s formulas are background and Trureturing’s fixed mathar_recurrence proves the whole frozen target.",
+      "source_statement": "The 2014 FORMULA line from OEIS A025272 revision 19 is transcribed in archive Problem lines 18–25. Revision 21 independently confirms the sequence data."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib for its finite sum and uses no upstream recurrence as a hypothesis. The citation proof imports the fixed Trureturing declaration separately.",
+    "domains": "Indices and lag subtraction are in the natural numbers. The values and all six coefficients are integers, with the index cast before coefficient arithmetic.",
+    "nonvacuity": "The initial values and smaller positive arguments specify a concrete sequence. The target guard admits six and every greater natural index.",
+    "preparer": "site-publication-e4720fa53bb7997afece2efb945e55ff9a76949e",
+    "reviewer": "site-review-jghyBTSkIuhGCX0vbYpndBvrf2FcLlSMehh2A5CPwJA",
+    "source_sha256": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d",
+    "target_digest": "fe693cec54186f9d847207f41bac7b5b502b81fb97fbbdc38dbc8651ac2f5807"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "Revision 19, FORMULA, Mathar conjecture dated November 21, 2014, beginning “Conjecture: n*a(n) +(n+1)*a(n-1)” (preserved in the Trureturing problem archive, Problem, lines 18–25).",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar proposed the six-term identity on November 21, 2014. Clark Kimberling supplied the sequence entry. Václav Kotešovec supplied the generating function and shorter four-term recurrence on January 25, 2015. The fixed Trureturing declaration mathar_recurrence proves the entire historical conjecture for all $n\\ge6$. The current OEIS revision 21 omits the six-term conjecture line; its historical text is preserved in the problem archive.",
+    "revision": "e4720fa53bb7997afece2efb945e55ff9a76949e",
+    "sha256": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d"
+  },
+  "source_digest": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d",
+  "sources": {
+    "README.md": {
+      "sha256": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef a025272 : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | 3 => 1\n  | 4 => 2\n  | n + 5 =>\n    ∑ i : Fin (n + 4), a025272 (i.val + 1) * a025272 (n + 5 - (i.val + 1))\ntermination_by n => n\ndecreasing_by\n  all_goals\n    have := i.isLt\n    omega\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    (n : ℤ) * a025272 n + ((n : ℤ) + 1) * a025272 (n - 1) +\n      10 * (-2 * (n : ℤ) + 5) * a025272 (n - 2) +\n      2 * (2 * (n : ℤ) - 9) * a025272 (n - 3) +\n      2 * (12 * (n : ℤ) - 67) * a025272 (n - 4) +\n      20 * ((n : ℤ) - 7) * a025272 (n - 5) = 0\n",
+    "state": "preparing",
+    "target_digest": "fe693cec54186f9d847207f41bac7b5b502b81fb97fbbdc38dbc8651ac2f5807"
+  },
+  "target_id": "proposition"
+}
