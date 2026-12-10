@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151826-5B66-MatharA025272SixTermRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence OEIS A025272, indexed starting at $1$, with\n$$a(1)=a(2)=a(3)=1,\\qquad a(4)=2,$$\nand, for every integer $n\\ge 5$,\n$$a(n)=\\sum_{i=1}^{n-1}a(i)a(n-i).$$\nMathar conjectured the following six-term recurrence. Prove that for every integer $n\\ge 6$,\n$$\\begin{aligned}\n&na(n)+(n+1)a(n-1)+10(-2n+5)a(n-2)\\\\\n&\\quad+2(2n-9)a(n-3)+2(12n-67)a(n-4)\\\\\n&\\quad+20(n-7)a(n-5)=0.\n\\end{aligned}$$",
+          "title": "Mathar's six-term recurrence conjecture for OEIS A025272",
+          "value": "A six-term linear recurrence with polynomial coefficients gives an exact identity for every admissible index of the nonlinear convolution sequence. It relates Mathar’s conjecture to the shorter recurrence listed in OEIS."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为从 $1$ 开始编号的整数数列 OEIS A025272，其初值为\n$$a(1)=a(2)=a(3)=1,\\qquad a(4)=2,$$\n且对每个整数 $n\\ge 5$，满足\n$$a(n)=\\sum_{i=1}^{n-1}a(i)a(n-i).$$\nMathar 猜想该数列满足以下六项递推关系。证明对每个整数 $n\\ge 6$，都有\n$$\\begin{aligned}\n&na(n)+(n+1)a(n-1)+10(-2n+5)a(n-2)\\\\\n&\\quad+2(2n-9)a(n-3)+2(12n-67)a(n-4)\\\\\n&\\quad+20(n-7)a(n-5)=0.\n\\end{aligned}$$",
+          "title": "OEIS A025272 的 Mathar 六项递推猜想",
+          "value": "带多项式系数的六项线性递推关系给出该非线性卷积数列在全部合法下标处的精确恒等式，并联系 Mathar 的猜想与 OEIS 中较短的递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "Revision 19, FORMULA, Mathar conjecture dated November 21, 2014, beginning “Conjecture: n*a(n) +(n+1)*a(n-1)” (preserved in the Trureturing problem archive, Problem, lines 18–25).",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar proposed the six-term identity on November 21, 2014. Clark Kimberling supplied the sequence entry. Václav Kotešovec supplied the generating function and shorter four-term recurrence on January 25, 2015. The fixed Trureturing declaration mathar_recurrence proves the entire historical conjecture for all $n\\ge6$. The current OEIS revision 21 omits the six-term conjecture line; its historical text is preserved in the problem archive.",
+        "revision": "e4720fa53bb7997afece2efb945e55ff9a76949e",
+        "sha256": "d047b1720498dece43ce3a47e7c1427636b9c52af1aaddb807a2052b547cbf2d"
+      },
+      "state": "preparing",
+      "target_digest": "fe693cec54186f9d847207f41bac7b5b502b81fb97fbbdc38dbc8651ac2f5807"
+    }
+  }
 }
